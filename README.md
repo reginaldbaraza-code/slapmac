@@ -33,6 +33,10 @@ xcodebuild -scheme SlapMac -configuration Release -destination 'platform=macOS' 
 
 Or open `SlapMac/SlapMac.xcodeproj` in Xcode, select the **SlapMac** scheme, and build (⌘B).
 
+### Where is the UI?
+
+SlapMac is a **menu bar app** (`LSUIElement`): there is **no Dock icon** (that is intentional). On launch, a **welcome window** explains where to look. The main controls live behind the **hand icon** in the **top-right of the screen** (menu bar). If the icon is hidden, your menu bar may be full — use the system chevron to reveal overflow icons. Use **Open Settings…** / **Settings…** in the app; those controls use SwiftUI’s `SettingsLink` (required on current macOS — do not use legacy `showSettingsWindow:`). To open SlapMac at login, use **System Settings → General → Login Items & Extensions** (not inside SlapMac’s settings).
+
 ## Project layout
 
 | Area | Description |

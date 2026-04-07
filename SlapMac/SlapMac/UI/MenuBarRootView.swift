@@ -3,7 +3,7 @@ import SwiftUI
 struct MenuBarRootView: View {
     @ObservedObject var model: AppViewModel
     @ObservedObject private var reaction: ReactionEngine
-    @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
     @State private var onboardingStep = 0
     @State private var showOnboarding = false
 
@@ -131,8 +131,12 @@ struct MenuBarRootView: View {
         HStack {
             Button("Reset cracks") { model.resetCracks() }
                 .buttonStyle(.borderless)
+            Button("Welcome…") { openWindow(id: "launcher") }
+                .buttonStyle(.borderless)
             Spacer()
-            Button("Settings…") { openSettings() }
+            SettingsLink {
+                Text("Settings…")
+            }
             ShareLink(item: shareText) {
                 Image(systemName: "square.and.arrow.up")
             }
